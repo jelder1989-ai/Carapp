@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Entune Revive — an unofficial replacement for the discontinued Toyota Entune app. Streams audio, weather, navigation and more through your truck's Bluetooth.">
+  <meta name="theme-color" content="#0b0f14">
+  <title>Entune Revive</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Entune Revive">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">E</span>
+      <div class="brand-text">
+        <h1>Entune Revive</h1>
+        <p>for 2018 Tacoma &middot; unofficial</p>
+      </div>
+    </div>
+    <div id="bt-hint" class="bt-hint" title="Audio plays through your truck when your phone is paired via Bluetooth">&#x1F50A; Bluetooth audio</div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ AUDIO ============ -->
+    <section id="panel-audio" class="panel active">
+      <div class="now-playing" id="now-playing" hidden>
+        <div class="np-art" id="np-art">&#9835;</div>
+        <div class="np-info">
+          <div class="np-title" id="np-title">Nothing playing</div>
+          <div class="np-sub" id="np-sub">Pick a station below</div>
+        </div>
+        <button class="np-btn" id="np-toggle" aria-label="Play or pause">&#9654;</button>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="station-search" placeholder="Search radio stations (e.g. NPR, classic rock, KIRO)" autocomplete="off">
+        <button id="station-search-btn" class="btn">Search</button>
+      </div>
+
+      <h2 class="section-title" id="stations-title">Popular US stations</h2>
+      <ul class="station-list" id="station-list">
+        <li class="empty-state">Loading stations&hellip;</li>
+      </ul>
+
+      <h2 class="section-title">Presets</h2>
+      <ul class="station-list" id="preset-list">
+        <li class="empty-state">Long-press (or tap the &#9733; on) any station to save it here.</li>
+      </ul>
+
+      <p class="fine-print">
+        Audio streams from your phone to the truck over standard Bluetooth (A2DP).
+        Station and track names appear on the radio display, and steering-wheel
+        &#9654;/&#10074;&#10074; and track buttons work (AVRCP). Station directory
+        provided by the community-run
+        <a href="https://www.radio-browser.info" target="_blank" rel="noopener">radio-browser.info</a>.
+      </p>
+    </section>
+
+    <!-- ============ NAVIGATION ============ -->
+    <section id="panel-nav" class="panel">
+      <h2 class="section-title">Destination search</h2>
+      <p class="section-note">Scout GPS Link is gone for good, but voice-guided navigation still
+      works great: directions run on your phone and the spoken guidance plays through the
+      truck speakers via Bluetooth.</p>
+
+      <div class="search-row">
+        <input type="search" id="dest-input" placeholder="Address or place (e.g. Home Depot, 123 Main St)" autocomplete="off">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" data-navapp="apple">Apple Maps</button>
+        <button class="btn btn-primary" data-navapp="google">Google Maps</button>
+        <button class="btn btn-primary" data-navapp="waze">Waze</button>
+      </div>
+
+      <h2 class="section-title">Quick destinations</h2>
+      <div class="tile-grid" id="poi-grid">
+        <button class="tile" data-poi="gas station">&#9981;<span>Fuel</span></button>
+        <button class="tile" data-poi="coffee">&#9749;<span>Coffee</span></button>
+        <button class="tile" data-poi="restaurants">&#127860;<span>Food</span></button>
+        <button class="tile" data-poi="parking">&#127359;&#65039;<span>Parking</span></button>
+        <button class="tile" data-poi="grocery store">&#128722;<span>Grocery</span></button>
+        <button class="tile" data-poi="toyota dealer service">&#128663;<span>Toyota Service</span></button>
+      </div>
+      <p class="fine-print">Quick destinations open in your preferred maps app, searching near your current location.</p>
+    </section>
+
+    <!-- ============ WEATHER ============ -->
+    <section id="panel-weather" class="panel">
+      <h2 class="section-title">Weather</h2>
+      <div id="weather-card" class="weather-card">
+        <div class="empty-state">Tap below to load local weather.</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="weather-refresh">Use my location</button>
+      </div>
+      <div class="search-row">
+        <input type="search" id="weather-city" placeholder="&hellip;or type a city" autocomplete="off">
+        <button id="weather-city-btn" class="btn">Go</button>
+      </div>
+      <ul id="weather-daily" class="daily-list"></ul>
+      <p class="fine-print">Forecast data from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (free, no account needed).</p>
+    </section>
+
+    <!-- ============ APPS ============ -->
+    <section id="panel-apps" class="panel">
+      <h2 class="section-title">App Suite</h2>
+      <p class="section-note">The rest of the old Entune App Suite, reborn as one-tap launchers.
+      Each opens in the matching app if installed, otherwise the mobile site.</p>
+      <div class="tile-grid">
+        <a class="tile" href="https://www.gasbuddy.com/home" target="_blank" rel="noopener">&#9981;<span>Fuel Prices</span></a>
+        <a class="tile" href="https://www.pandora.com" target="_blank" rel="noopener">&#127911;<span>Pandora</span></a>
+        <a class="tile" href="https://www.iheart.com" target="_blank" rel="noopener">&#128264;<span>iHeartRadio</span></a>
+        <a class="tile" href="https://www.npr.org/player" target="_blank" rel="noopener">&#128251;<span>NPR</span></a>
+        <a class="tile" href="https://www.espn.com/scoreboard" target="_blank" rel="noopener">&#127944;<span>Sports</span></a>
+        <a class="tile" href="https://finance.yahoo.com" target="_blank" rel="noopener">&#128200;<span>Stocks</span></a>
+        <a class="tile" href="https://www.yelp.com/nearme" target="_blank" rel="noopener">&#11088;<span>Yelp</span></a>
+        <a class="tile" href="https://www.opentable.com" target="_blank" rel="noopener">&#127869;&#65039;<span>OpenTable</span></a>
+      </div>
+      <p class="fine-print">Any audio these apps play (Pandora, iHeart, NPR&hellip;) routes through
+      the truck automatically while your phone is connected over Bluetooth — same as the old
+      App Suite, minus the head-unit screen.</p>
+    </section>
+
+    <!-- ============ SETUP ============ -->
+    <section id="panel-setup" class="panel">
+      <h2 class="section-title">Install this app</h2>
+      <ol class="steps">
+        <li><strong>iPhone:</strong> open this page in Safari &rarr; tap Share &rarr; <em>Add to Home Screen</em>. It installs like a normal app — no App Store needed.</li>
+        <li><strong>Android:</strong> open in Chrome &rarr; menu &rarr; <em>Add to Home screen</em> (or accept the install banner).</li>
+      </ol>
+
+      <h2 class="section-title">Pair your phone with the Tacoma</h2>
+      <ol class="steps">
+        <li>Truck: <em>Setup &rarr; Bluetooth &rarr; Add New Device</em>.</li>
+        <li>Phone: Settings &rarr; Bluetooth &rarr; pick your Tacoma, confirm the PIN on both screens.</li>
+        <li>On the radio, make sure the device is set to connect for <em>Phone + Audio</em>.</li>
+        <li>Press the <strong>AUDIO</strong> button and pick the <strong>Bluetooth</strong> source. Anything this app plays now comes out of the truck speakers, with song info on the display.</li>
+      </ol>
+
+      <h2 class="section-title">Voice control</h2>
+      <p class="section-note">Hold the steering-wheel talk button to use <strong>Siri Eyes Free</strong> (iPhone) or Google Assistant (Android) — "play some music", "navigate home", "read my messages". This still works; it never depended on Entune's servers.</p>
+
+      <h2 class="section-title">What can't come back (and why)</h2>
+      <p class="section-note">Toyota shut down the Entune App Suite servers on Oct 30, 2023.
+      The radio's built-in "Apps" screen (Scout GPS Link maps drawn on the head unit,
+      Destination Search from the radio, etc.) talked to those servers through the old app
+      using a private protocol — with the servers gone, no phone app can revive that screen.
+      Everything else Entune did is recreated here over plain Bluetooth. Full details are in
+      <code>ENTUNE_RESEARCH.md</code> in this project.</p>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab active" data-panel="audio">&#9835;<span>Audio</span></button>
+    <button class="tab" data-panel="nav">&#129517;<span>Nav</span></button>
+    <button class="tab" data-panel="weather">&#9925;<span>Weather</span></button>
+    <button class="tab" data-panel="apps">&#9783;<span>Apps</span></button>
+    <button class="tab" data-panel="setup">&#9881;<span>Setup</span></button>
+  </nav>
+
+  <audio id="player" preload="none" crossorigin="anonymous"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
